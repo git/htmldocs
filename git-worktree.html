@@ -602,10 +602,27 @@ the new working tree location.</p>
 </dd>
 <dt class="hdlist1"><code>remove</code></dt>
 <dd>
-<p>Remove a worktree. Only clean worktrees (no untracked files and no
-modification in tracked files) can be removed. Unclean worktrees or ones
-with submodules can be removed with <code>--force</code>. The main worktree cannot be
-removed.</p>
+<p>Remove a worktree. The main worktree cannot be removed. Without
+<code>--force</code>, a worktree is not removed in these cases:</p>
+<div class="openblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>The worktree has untracked files or modifications in tracked files.</p>
+</li>
+<li>
+<p>The worktree has submodules.</p>
+</li>
+<li>
+<p>The worktree is in the middle of a <code>git</code> <code>rebase</code>, <code>git</code> <code>am</code>,
+<code>git</code> <code>bisect</code>, <code>git</code> <code>cherry-pick</code> or <code>git</code> <code>revert</code>. Removing the
+worktree would lose the state of that operation.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 </dd>
 <dt class="hdlist1"><code>repair</code> [<em>&lt;path&gt;</em>...]</dt>
 <dd>
@@ -661,7 +678,8 @@ missing (for instance, if <em>&lt;new-path&gt;</em> was deleted manually), then 
 allows the move to proceed; use <code>--force</code> twice if the destination is locked.</p>
 </div>
 <div class="paragraph">
-<p><code>remove</code> refuses to remove an unclean worktree unless <code>--force</code> is used.
+<p><code>remove</code> refuses to remove a worktree in the cases listed under
+<code>remove</code> above unless <code>--force</code> is used.
 To remove a locked worktree, specify <code>--force</code> twice.</p>
 </div>
 </dd>
@@ -1161,7 +1179,7 @@ checkouts of a superproject.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-25 13:18:53 -0800
+Last updated 2026-12-24 21:33:24 -0800
 </div>
 </div>
 </body>
